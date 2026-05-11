@@ -3,8 +3,13 @@ from scalar_fastapi import get_scalar_api_reference
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import users
+from app.db.init_db import init_db
 
-app = FastAPI()
+async def lifespan(app: FastAPI):
+    await init_db()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,3 +28,4 @@ def get_docs_scalar():
         openapi_url=app.openapi_url,
         title="Scalar API"
     )
+
