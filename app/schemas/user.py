@@ -15,4 +15,4 @@ class UserRead(SQLModel):
     name: str
     lastname: str
     email: str
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime

@@ -1,10 +1,15 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from scalar_fastapi import get_scalar_api_reference
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers import users
+from app.routers import post
 from app.db.init_db import init_db
 
+
+@asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
     yield
@@ -14,9 +19,12 @@ app = FastAPI(lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=['http://localhost:5173'],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(users.router)
+app.include_router(post.router)
 
 @app.get("/")
 async def root():
