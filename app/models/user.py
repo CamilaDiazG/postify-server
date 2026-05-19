@@ -15,7 +15,5 @@ class User(SQLModel, table=True):
     email: str = Field(unique=True, index=True)
     password: str
     created_at: datetime = Field(default_factory=datetime.utcnow)
-    user_id: uuid.UUID = Field(foreign_key="users.id")
 
     posts: List["Post"] = Relationship(back_populates="user")
-

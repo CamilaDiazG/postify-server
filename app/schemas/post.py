@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlmodel import SQLModel, Field
+from sqlmodel import SQLModel
 import uuid
 
 class PostCreate(SQLModel):
@@ -14,6 +14,5 @@ class PostRead(SQLModel):
 
 class PostUpdate(SQLModel):
     description: str
+    user_id: uuid.UUID
 
-class PostDelete(SQLModel):
-    id: uuid.UUID
